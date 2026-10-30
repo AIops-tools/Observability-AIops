@@ -2,6 +2,8 @@
 
 # Observability AIops
 
+> **Audit availability:** Real writes require a committed `pending` audit row and stop before contacting the platform if storage is unavailable. Reads and previews may continue with a warning; new audit rows store outcome summaries rather than full responses.
+
 > **Disclaimer**: Community-maintained open-source project. **Not affiliated with, endorsed by, or sponsored by the Prometheus or Grafana projects, Grafana Labs, or the Cloud Native Computing Foundation.** Prometheus, Alertmanager and Grafana are trademarks of their respective owners. MIT licensed.
 
 Governed AI-ops for a **self-hosted observability stack** in one server —
@@ -154,7 +156,7 @@ observability-aiops mcp
 
 Every MCP tool passes through the bundled `@governed_tool` harness:
 
-- **Audit** — every call (params, result, status, duration, risk tier, and any operator-supplied
+- **Audit** — every call (params, outcome summary, status, duration, risk tier, and any operator-supplied
   approver/rationale) is logged to `~/.observability-aiops/audit.db` (relocatable via
   `OBSERVABILITY_AIOPS_HOME`). The CLI writes the same row the MCP path does — there is no
   unaudited entry point.
