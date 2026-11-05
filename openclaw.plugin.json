@@ -1,6 +1,6 @@
 {
   "id": "observability-aiops",
-  "name": "Observability AIops",
+  "name": "Prometheus / Grafana / Loki Operations",
   "description": "Governed Prometheus + Grafana ops: PromQL, alerts, dashboards, RCA; 39 tools.",
   "skills": [
     "./skills"
