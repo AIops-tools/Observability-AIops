@@ -8,7 +8,7 @@ from observability_aiops.ops import metrics as ops
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["query"])
 @tool_errors("dict")
 def instant_query(query: str, time: Optional[str] = None, target: Optional[str] = None) -> dict:
     """[READ] Evaluate a PromQL expression at a single instant.
@@ -26,7 +26,7 @@ def instant_query(query: str, time: Optional[str] = None, target: Optional[str] 
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["query"])
 @tool_errors("dict")
 def range_query(
     query: str, start: str, end: str, step: str = "60s", target: Optional[str] = None
@@ -48,7 +48,7 @@ def range_query(
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["match"])
 @tool_errors("dict")
 def label_values(
     label: str = "__name__", match: Optional[str] = None, target: Optional[str] = None
@@ -68,7 +68,7 @@ def label_values(
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["match"])
 @tool_errors("dict")
 def series_metadata(
     match: str, start: Optional[str] = None, end: Optional[str] = None, target: Optional[str] = None

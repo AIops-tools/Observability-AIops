@@ -1,5 +1,12 @@
 # Live verification
 
+## Audit input privacy — v0.13.4 (2026-12-29)
+
+- Local regressions exercise 9 MCP sensitive-field cases and 4 direct CLI cases (27 tests). Fields: `logql, match, promql, query, selector, text`.
+- The same tests fail against the previous released source in an isolated Git archive; the operation receives the original input and new audit parameter values are `***`. Pending intents and final outcomes are checked for applicable write paths. Synthetic operation probes isolate the existing audit integration; this is not a new live-platform verification.
+- Only caller declarations and the CLI decorator factory changed. The vendored governance files are byte-for-byte unchanged. Existing authorization, risk, budget and undo semantics are retained.
+- This change does not rewrite old audit rows, protect terminal/client transcripts or encrypt raw undo snapshots. Keep existing local file protections and retention procedures.
+
 `observability-aiops` has been **exercised against a live stack** — Prometheus
 **3.x**, **Alertmanager**, and **Grafana 13** — in addition to its mock test
 suite. This document records exactly what that run covered, what it did **not**,

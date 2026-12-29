@@ -46,7 +46,7 @@ def loki_label_values(
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["logql"])
 @tool_errors("dict")
 def loki_query(
     logql: str,
@@ -73,7 +73,7 @@ def loki_query(
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["selector"])
 @tool_errors("dict")
 def loki_tail_errors(
     selector: str,
@@ -96,7 +96,7 @@ def loki_tail_errors(
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["selector"])
 @tool_errors("dict")
 def log_error_burst_rca(
     selector: str,
@@ -136,7 +136,7 @@ def log_error_burst_rca(
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["selector"])
 @tool_errors("dict")
 def log_volume_analysis(
     selector: str,

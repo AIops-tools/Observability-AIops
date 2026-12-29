@@ -25,7 +25,7 @@ query_app = typer.Typer(
 
 @query_app.command("instant")
 @cli_errors
-@audited
+@audited(sensitive_params=["promql"])
 def query_instant(
     promql: Annotated[str, typer.Argument(help="A PromQL expression (e.g. 'up')")],
     target: TargetOption = None,
@@ -41,7 +41,7 @@ def query_instant(
 
 @query_app.command("range")
 @cli_errors
-@audited
+@audited(sensitive_params=["promql"])
 def query_range(
     promql: Annotated[str, typer.Argument(help="A PromQL expression")],
     start: Annotated[str, typer.Option("--start", help="Range start (RFC-3339/unix)")],

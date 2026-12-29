@@ -108,7 +108,7 @@ def expire_silence(silence_id: str, dry_run: bool = False, target: Optional[str]
 
 # ── Grafana annotations ──────────────────────────────────────────────────────
 @mcp.tool()
-@governed_tool(risk_level="medium")
+@governed_tool(risk_level="medium", sensitive_params=["text"])
 @tool_errors("dict")
 def create_annotation(
     text: str,

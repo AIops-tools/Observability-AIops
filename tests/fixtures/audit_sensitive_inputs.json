@@ -1,0 +1,148 @@
+{
+  "mcp": [
+    {
+      "module": "metrics",
+      "function": "instant_query",
+      "operation": "instant_query",
+      "field": "query",
+      "kwargs": {
+        "query": "up{instance=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": []
+    },
+    {
+      "module": "metrics",
+      "function": "range_query",
+      "operation": "range_query",
+      "field": "query",
+      "kwargs": {
+        "query": "up{instance=\"__PRIVATE_INPUT__\"}",
+        "start": "0",
+        "end": "1"
+      },
+      "guards": []
+    },
+    {
+      "module": "metrics",
+      "function": "label_values",
+      "operation": "label_values",
+      "field": "match",
+      "kwargs": {
+        "match": "up{instance=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": []
+    },
+    {
+      "module": "metrics",
+      "function": "series_metadata",
+      "operation": "series_metadata",
+      "field": "match",
+      "kwargs": {
+        "match": "up{instance=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": []
+    },
+    {
+      "module": "writes",
+      "function": "create_annotation",
+      "operation": "create_annotation",
+      "field": "text",
+      "kwargs": {
+        "text": "__PRIVATE_INPUT__"
+      },
+      "guards": []
+    },
+    {
+      "module": "loki",
+      "function": "loki_query",
+      "operation": "loki_query",
+      "field": "logql",
+      "kwargs": {
+        "logql": "{app=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": []
+    },
+    {
+      "module": "loki",
+      "function": "loki_tail_errors",
+      "operation": "loki_tail_errors",
+      "field": "selector",
+      "kwargs": {
+        "selector": "{app=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": []
+    },
+    {
+      "module": "loki",
+      "function": "log_error_burst_rca",
+      "operation": "error_streams_window",
+      "field": "selector",
+      "kwargs": {
+        "selector": "{app=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": [],
+      "outcomes": [
+        "error"
+      ],
+      "raises": true
+    },
+    {
+      "module": "loki",
+      "function": "log_volume_analysis",
+      "operation": "loki_query",
+      "field": "selector",
+      "kwargs": {
+        "selector": "{app=\"__PRIVATE_INPUT__\"}"
+      },
+      "guards": [],
+      "outcomes": [
+        "error"
+      ],
+      "raises": true
+    }
+  ],
+  "cli": [
+    {
+      "module": "query",
+      "function": "query_instant",
+      "field": "promql",
+      "kwargs": {
+        "promql": "up{instance=\"__PRIVATE_INPUT__\"}"
+      },
+      "ops_module": "metrics",
+      "operation": "instant_query"
+    },
+    {
+      "module": "query",
+      "function": "query_range",
+      "field": "promql",
+      "kwargs": {
+        "promql": "up{instance=\"__PRIVATE_INPUT__\"}",
+        "start": "0",
+        "end": "1"
+      },
+      "ops_module": "metrics",
+      "operation": "range_query"
+    },
+    {
+      "module": "logs",
+      "function": "logs_query",
+      "field": "logql",
+      "kwargs": {
+        "logql": "{app=\"__PRIVATE_INPUT__\"}"
+      },
+      "ops_module": "loki",
+      "operation": "loki_query"
+    },
+    {
+      "module": "logs",
+      "function": "logs_errors",
+      "field": "selector",
+      "kwargs": {
+        "selector": "{app=\"__PRIVATE_INPUT__\"}"
+      },
+      "ops_module": "loki",
+      "operation": "loki_tail_errors"
+    }
+  ]
+}

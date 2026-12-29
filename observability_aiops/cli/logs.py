@@ -39,7 +39,7 @@ def logs_labels(
 
 @logs_app.command("query")
 @cli_errors
-@audited
+@audited(sensitive_params=["logql"])
 def logs_query(
     logql: Annotated[str, typer.Argument(help="LogQL with a stream selector, e.g. {app=\"api\"}")],
     hours: Annotated[float, typer.Option("--hours", help="Lookback window (hours)")] = 1.0,
@@ -57,7 +57,7 @@ def logs_query(
 
 @logs_app.command("errors")
 @cli_errors
-@audited
+@audited(sensitive_params=["selector"])
 def logs_errors(
     selector: Annotated[str, typer.Argument(help="Stream selector, e.g. '{app=\"api\"}'")],
     hours: Annotated[float, typer.Option("--hours", help="Lookback window (hours)")] = 1.0,
