@@ -221,11 +221,11 @@ def test_connection_loki_get_and_platform_guard():
 
     class _Resp:
         status_code = 200
-        content = b"{}"
+        content = b"ready"
         text = "ready"
 
         def json(self):
-            return {"status": "success", "data": []}
+            raise ValueError("plain readiness response")
 
     class _Client:
         def request(self, method, path, **k):
@@ -235,7 +235,7 @@ def test_connection_loki_get_and_platform_guard():
             pass
 
     conn = ObservabilityConnection(target, client=_Client())
-    assert conn.loki_get("/ready") == {"status": "success", "data": []}
+    assert conn.loki_get("/ready") == {}
     with pytest.raises(ObservabilityApiError):
         conn.prom_get("/api/v1/query", {"query": "up"})
 

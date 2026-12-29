@@ -168,7 +168,7 @@ def test_platform_guards_reject_cross_platform_calls():
     graf = _graf(_RecordingClient())
     loki = ObservabilityConnection(
         TargetConfig(name="loki1", platform="loki", host="loki.local"),
-        client=_RecordingClient(_Resp(payload={"status": "success", "data": []})),
+        client=_RecordingClient(_Resp(payload=_RAISE, text="ready", content=b"ready")),
     )
     with pytest.raises(ObservabilityApiError):
         prom.graf_get("/api/health")
@@ -181,7 +181,7 @@ def test_platform_guards_reject_cross_platform_calls():
     with pytest.raises(ObservabilityApiError):
         loki.graf_get("/api/health")
     # loki_get is fine against a loki target
-    assert loki.loki_get("/ready") == {"status": "success", "data": []}
+    assert loki.loki_get("/ready") == {}
 
 
 @pytest.mark.unit
