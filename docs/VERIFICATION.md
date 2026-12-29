@@ -1,5 +1,13 @@
 # Live verification
 
+## Response integrity — v0.13.5 (2026-12-29)
+
+Reject empty, null or undecodable JSON reads with an explicit API error. Keep legitimate empty write acknowledgements. Route malformed nonempty write responses through the existing uncertain-outcome path. Keep the Loki readiness probe separate from JSON queries and preserve empty reload acknowledgements.
+
+Local regressions in `tests/test_response_integrity.py` exercise HTTPX response decoding with a mock transport. No new live deployment verification is claimed. These checks cover the tested paths and do not validate every upstream response schema.
+
+References include [HTTP 204 semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5), [JSON syntax](https://www.rfc-editor.org/rfc/rfc8259.html#section-2), [Loki readiness](https://grafana.com/docs/loki/latest/reference/loki-http-api/#readiness-endpoint). The decision to require data for a JSON read is a client contract.
+
 ## Audit input privacy — v0.13.4 (2026-12-29)
 
 - Local regressions exercise 9 MCP sensitive-field cases and 4 direct CLI cases (27 tests). Fields: `logql, match, promql, query, selector, text`.

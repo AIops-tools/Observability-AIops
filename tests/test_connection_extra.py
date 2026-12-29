@@ -112,12 +112,14 @@ def test_transport_error_wrapped_as_teaching_error():
 
 
 @pytest.mark.unit
-def test_empty_body_and_non_json_both_return_empty_dict():
+def test_empty_body_and_non_json_raises():
     empty = _prom(_RecordingClient(_Resp(content=b"")))
-    assert empty.prom_get("/api/v1/query", {"query": "up"}) == {}
+    with pytest.raises(ObservabilityApiError):
+        empty.prom_get("/api/v1/query", {"query": "up"})
 
     nonjson = _prom(_RecordingClient(_Resp(payload=_RAISE, content=b"<html>")))
-    assert nonjson.prom_get("/api/v1/query", {"query": "up"}) == {}
+    with pytest.raises(ObservabilityApiError):
+        nonjson.prom_get("/api/v1/query", {"query": "up"})
 
 
 # ── Alertmanager helpers use an absolute base URL, own verbs ──────────────────
