@@ -60,7 +60,7 @@ writes (`create_silence`/`expire_silence`, `update_dashboard`,
 and record an undo token.
 
 ### SSL/TLS Verification
-`verify_ssl` defaults to true; disable only for self-signed lab certificates.
+`verify_ssl` defaults to true; trust the issuing CA and keep verification enabled.
 
 ### Prompt-Injection Protection
 All server-returned text (metric labels, alert messages, rule expressions,

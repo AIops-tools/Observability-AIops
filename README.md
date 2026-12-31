@@ -143,7 +143,7 @@ observability-aiops alert rca                # root-cause the firing alerts
 Run as an MCP server (stdio):
 
 ```bash
-export OBSERVABILITY_AIOPS_MASTER_PASSWORD=...   # unlock secrets non-interactively
+# Have your launcher inject OBSERVABILITY_AIOPS_MASTER_PASSWORD before starting this process.
 observability-aiops mcp
 ```
 
